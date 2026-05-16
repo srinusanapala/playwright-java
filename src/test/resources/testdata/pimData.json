@@ -1,0 +1,16 @@
+{
+  "employees": [
+    {
+      "firstName": "Aarav",
+      "middleName": "Playwright",
+      "lastName": "Tester",
+      "nickname": "AutoQA"
+    },
+    {
+      "firstName": "Meera",
+      "middleName": "Java",
+      "lastName": "Analyst",
+      "nickname": "Framework"
+    }
+  ]
+}

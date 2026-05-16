@@ -1,0 +1,25 @@
+{
+  "validUsers": [
+    {
+      "username": "Admin",
+      "password": "admin123"
+    }
+  ],
+  "invalidUsers": [
+    {
+      "username": "Admin",
+      "password": "wrong-password",
+      "expectedMessage": "Invalid credentials"
+    },
+    {
+      "username": "wrong-user",
+      "password": "admin123",
+      "expectedMessage": "Invalid credentials"
+    }
+  ],
+  "forgotPasswordUsers": [
+    {
+      "username": "Admin"
+    }
+  ]
+}
