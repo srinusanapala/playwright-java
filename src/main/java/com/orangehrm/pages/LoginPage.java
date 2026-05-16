@@ -1,6 +1,7 @@
 package com.orangehrm.pages;
 
 import com.microsoft.playwright.Page;
+import com.orangehrm.reporting.ExtentTestManager;
 
 public class LoginPage extends BasePage {
     public LoginPage(Page page) {
@@ -8,6 +9,7 @@ public class LoginPage extends BasePage {
     }
 
     public DashboardPage login(String username, String password) {
+        ExtentTestManager.info("Login as user '" + username + "'");
         fill("usernameInput", username);
         fill("passwordInput", password);
         click("loginButton");
@@ -15,6 +17,7 @@ public class LoginPage extends BasePage {
     }
 
     public void submitInvalidLogin(String username, String password) {
+        ExtentTestManager.info("Submit invalid login for user '" + username + "'");
         fill("usernameInput", username);
         fill("passwordInput", password);
         click("loginButton");
@@ -25,6 +28,7 @@ public class LoginPage extends BasePage {
     }
 
     public void requestPasswordReset(String username) {
+        ExtentTestManager.info("Request password reset for user '" + username + "'");
         click("forgotPasswordLink");
         fill("resetUsernameInput", username);
         click("resetButton");

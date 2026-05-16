@@ -7,6 +7,7 @@ import com.microsoft.playwright.Page;
 import com.orangehrm.base.BaseTest;
 import com.orangehrm.config.FrameworkConfig;
 import com.orangehrm.reporting.ExtentManager;
+import com.orangehrm.reporting.ExtentTestManager;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
@@ -18,41 +19,48 @@ import java.time.format.DateTimeFormatter;
 
 public class TestListener implements ITestListener {
     private static final ExtentReports REPORTER = ExtentManager.getReporter();
-    private static final ThreadLocal<ExtentTest> TEST = new ThreadLocal<>();
 
     @Override
     public void onTestStart(ITestResult result) {
-        TEST.set(REPORTER.createTest(result.getMethod().getMethodName())
-                .assignCategory(result.getMethod().getGroups()));
+        ExtentTest test = REPORTER.createTest(result.getMethod().getMethodName())
+                .assignCategory(result.getMethod().getGroups());
+        ExtentTestManager.setTest(test);
+        ExtentTestManager.info("Started test: " + result.getMethod().getMethodName());
     }
 
     @Override
     public void onTestSuccess(ITestResult result) {
-        TEST.get().log(Status.PASS, "Test passed");
+        ExtentTestManager.pass("Test passed");
+        ExtentTestManager.removeTest();
     }
 
     @Override
     public void onTestFailure(ITestResult result) {
         String screenshotPath = captureScreenshot(result);
-        TEST.get().log(Status.FAIL, result.getThrowable());
+        if (ExtentTestManager.getTest() != null) {
+            ExtentTestManager.getTest().log(Status.FAIL, result.getThrowable());
+        }
         if (screenshotPath != null) {
             try {
-                TEST.get().addScreenCaptureFromPath(screenshotPath);
+                ExtentTestManager.getTest().addScreenCaptureFromPath(screenshotPath);
             } catch (Exception e) {
-                TEST.get().warning("Unable to attach screenshot to report: " + e.getMessage());
+                ExtentTestManager.getTest().warning("Unable to attach screenshot to report: " + e.getMessage());
             }
         }
+        ExtentTestManager.removeTest();
     }
 
     @Override
     public void onTestSkipped(ITestResult result) {
-        TEST.get().log(Status.SKIP, result.getThrowable());
+        if (ExtentTestManager.getTest() != null) {
+            ExtentTestManager.getTest().log(Status.SKIP, result.getThrowable());
+        }
+        ExtentTestManager.removeTest();
     }
 
     @Override
     public void onFinish(ITestContext context) {
         REPORTER.flush();
-        TEST.remove();
     }
 
     private String captureScreenshot(ITestResult result) {
@@ -68,7 +76,7 @@ public class TestListener implements ITestListener {
             page.screenshot(new Page.ScreenshotOptions().setPath(screenshotPath).setFullPage(true));
             return screenshotPath.toString();
         } catch (Exception e) {
-            TEST.get().warning("Screenshot capture failed: " + e.getMessage());
+            ExtentTestManager.getTest().warning("Screenshot capture failed: " + e.getMessage());
             return null;
         }
     }

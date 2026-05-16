@@ -97,6 +97,9 @@ Build plugins:
   - Hooks into TestNG lifecycle events
   - Logs pass/fail/skip status to ExtentReports
   - Captures screenshots on failure and attaches them to the report
+- `ExtentTestManager.java`
+  - Provides thread-safe step logging for the active test
+  - Allows page objects to write business and action-level steps into ExtentReports
 
 ## Test classes
 
@@ -143,9 +146,10 @@ JSON files for data-driven tests:
 2. Each test class extends `BaseTest`, so `@BeforeMethod` opens a browser page before a test
 3. Test methods use page objects like `LoginPage`, `DashboardPage`, and `PimPage`
 4. Page objects read locators from external `.properties` files and interact with the UI
-5. Test data is provided from JSON files using `TestDataReader`
-6. On failure, `TestListener` captures a screenshot and logs it into ExtentReports
-7. After each test, `@AfterMethod` closes the browser cleanly
+5. Shared page actions log step-level details into ExtentReports
+6. Test data is provided from JSON files using `TestDataReader`
+7. On failure, `TestListener` captures a screenshot and logs it into ExtentReports
+8. After each test, `@AfterMethod` closes the browser cleanly
 
 ## Running the project
 Use Maven from the repository root:
@@ -179,6 +183,7 @@ mvn test -Dgroups=smoke
 - `src/main/java/com/orangehrm/pages/*` — page object methods and navigation flows
 - `src/main/java/com/orangehrm/utils/*` — common helpers for waits, locators, test data, retry logic
 - `src/main/java/com/orangehrm/reporting/ExtentManager.java` — HTML report setup
+- `src/main/java/com/orangehrm/reporting/ExtentTestManager.java` — per-test step logging
 - `src/test/java/com/orangehrm/listeners/TestListener.java` — screenshot/report listener
 - `src/test/java/com/orangehrm/tests/*` — actual automation test scenarios
 - `src/test/resources/config/config.properties` — runtime settings
