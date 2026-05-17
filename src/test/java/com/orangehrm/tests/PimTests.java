@@ -58,13 +58,21 @@ public class PimTests extends BaseTest {
     }
 
     private PimPage loginAndOpenPim() {
-        return new LoginPage(page())
-                .login(FrameworkConfig.get("username"), FrameworkConfig.get("password"))
-                .openPim();
+        if (page().url().contains("/auth/login")) {
+            return new LoginPage(page())
+                    .login(FrameworkConfig.get("username"), FrameworkConfig.get("password"))
+                    .openPim();
+        }
+        return new DashboardPage(page()).openPim();
     }
 
     private String uniqueEmployeeId() {
         long seed = Instant.now().toEpochMilli() + Thread.currentThread().getId();
         return String.valueOf(seed).substring(4);
+    }
+
+    @Override
+    protected boolean useStorageState() {
+        return FrameworkConfig.getBoolean("useStorageState");
     }
 }

@@ -17,7 +17,7 @@ public abstract class BaseTest {
     public void setUp(Method method) {
         PlaywrightFactory factory = new PlaywrightFactory();
         FACTORY.set(factory);
-        PAGE.set(factory.createPage());
+        PAGE.set(factory.createPage(useStorageState()));
         page().navigate(FrameworkConfig.get("baseUrl"),
                 new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
     }
@@ -42,5 +42,9 @@ public abstract class BaseTest {
 
     public static Page currentPage() {
         return PAGE.get();
+    }
+
+    protected boolean useStorageState() {
+        return false;
     }
 }

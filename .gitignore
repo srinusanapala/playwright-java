@@ -4,6 +4,7 @@ reports/
 screenshots/
 trace.zip
 .playwright-browsers/
+storage-state/
 .github/java-upgrade/
 .env
 .DS_Store

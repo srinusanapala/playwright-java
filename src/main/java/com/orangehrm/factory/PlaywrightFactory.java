@@ -6,6 +6,7 @@ import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.orangehrm.config.FrameworkConfig;
+import com.orangehrm.utils.AuthStateManager;
 
 import java.nio.file.Paths;
 
@@ -16,10 +17,18 @@ public class PlaywrightFactory {
     private Page page;
 
     public Page createPage() {
+        return createPage(false);
+    }
+
+    public Page createPage(boolean useStorageState) {
         playwright = Playwright.create();
         browser = launchBrowser();
-        context = browser.newContext(new Browser.NewContextOptions()
-                .setViewportSize(FrameworkConfig.getInt("viewportWidth"), FrameworkConfig.getInt("viewportHeight")));
+        Browser.NewContextOptions contextOptions = new Browser.NewContextOptions()
+                .setViewportSize(FrameworkConfig.getInt("viewportWidth"), FrameworkConfig.getInt("viewportHeight"));
+        if (useStorageState) {
+            contextOptions.setStorageStatePath(AuthStateManager.ensureStorageState());
+        }
+        context = browser.newContext(contextOptions);
         context.setDefaultTimeout(FrameworkConfig.getInt("timeoutMs"));
 
         if (FrameworkConfig.getBoolean("trace")) {

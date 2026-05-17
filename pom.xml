@@ -10,13 +10,14 @@
     <description>Playwright Java, TestNG, Maven automation framework for OrangeHRM.</description>
 
     <properties>
-        <maven.compiler.release>21</maven.compiler.release>
+        <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <playwright.version>1.52.0</playwright.version>
         <testng.version>7.10.2</testng.version>
         <extent.version>5.1.2</extent.version>
         <slf4j.version>1.7.36</slf4j.version>
         <gson.version>2.11.0</gson.version>
+        <poi.version>5.3.0</poi.version>
         <surefire.version>3.2.5</surefire.version>
     </properties>
 
@@ -42,6 +43,11 @@
             <version>${gson.version}</version>
         </dependency>
         <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>${poi.version}</version>
+        </dependency>
+        <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-simple</artifactId>
             <version>${slf4j.version}</version>
@@ -55,7 +61,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <release>17</release>
+                    <release>${maven.compiler.release}</release>
                 </configuration>
             </plugin>
             <plugin>
